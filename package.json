@@ -1,0 +1,41 @@
+{
+  "name": "nova-chat",
+  "version": "1.0.0",
+  "description": "Desktop AI chatbot: Electron UI + Python (FastAPI + Claude) backend",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist": "electron-builder --win"
+  },
+  "dependencies": {
+    "@highlightjs/cdn-assets": "^11.11.1",
+    "dompurify": "^3.2.0",
+    "marked": "^15.0.0"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "local.nova.chat",
+    "productName": "Nova Chat",
+    "files": [
+      "electron/**",
+      "renderer/**",
+      "node_modules/marked/**",
+      "node_modules/dompurify/**",
+      "node_modules/@highlightjs/cdn-assets/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend",
+        "filter": ["**/*", "!.venv/**", "!data/**", "!.env", "!__pycache__/**"]
+      }
+    ],
+    "win": { "target": "nsis" }
+  }
+}
